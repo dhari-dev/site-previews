@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="لوحة متابعة معاينات المواقع">
+<title>لوحة المعاينات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Floor: Hallmark v2 floor rules applied by hand (scripts not run). App screen: Operate mode, precision over flourish. */
+/* Critique: data lives only in this browser and the page says so; no sending exists anywhere on the page. */
+:root{
+  --bg:#e6e7e3;
+  --panel:#f7f6f2;
+  --ink:#1f2123;
+  --ink-2:#565b5f;
+  --line:#c8cac4;
+  --dark:#1f2123;
+  --on-dark:#d4d6d0;
+  --accent:#94543a;
+  --accent-ink:#7a432d;
+  --amber:#e8a317;
+  --ok:#2f6b46;
+  --warn:#8a5a00;
+  --bad:#9b2f2f;
+  --focus:#e8a317;
+  --s-new:#6b7075;
+  --s-preview:#2f5f7a;
+  --s-draft:#8a5a00;
+  --s-sent:#5b4a8a;
+  --s-replied:#2f6b46;
+  --s-interested:#94543a;
+  --s-declined:#9b2f2f;
+  --font:"IBM Plex Sans Arabic", system-ui, sans-serif;
+  --radius:6px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--font)}
+::selection{background:var(--amber);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.3}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:clamp(16px,3vw,32px)}
+.top{background:var(--dark);color:var(--on-dark)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.top h1{font-size:19px;color:var(--panel);font-weight:700}
+.top p{margin:0;font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:500;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+.btn:hover{border-color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.btn-dark{background:transparent;border-color:var(--on-dark);color:var(--panel)}
+.btn-dark:hover{background:var(--panel);color:var(--ink)}
+.btn-danger{color:var(--bad);border-color:var(--bad)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin-block:16px;font-size:14px;color:var(--ink-2)}
+
+/* pipeline bar */
+.pipe{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-block:8px 18px}
+.pipe button{all:unset;cursor:pointer;display:grid;gap:2px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);border-top:4px solid var(--c)}
+.pipe button[aria-pressed="true"]{border-color:var(--ink);border-top-color:var(--c);box-shadow:0 2px 6px rgb(31 33 35 / .12)}
+.pipe button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.pipe b{font-size:22px;font-variant-numeric:tabular-nums}
+.pipe span{font-size:13px;color:var(--ink-2)}
+@media (max-width:900px){.pipe{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar input[type=search]{flex:1 1 260px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.seg button{border:0;background:var(--panel);padding:0 14px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+
+/* table */
+.table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.table th,.table td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.table th{font-size:13px;font-weight:600;color:var(--ink-2);background:var(--bg)}
+.table tr:last-child td{border-bottom:0}
+.table tbody tr{cursor:pointer}
+.table tbody tr:hover td{background:var(--bg)}
+.name{font-weight:600}
+.sub{font-size:13px;color:var(--ink-2)}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--panel);background:var(--c)}
+.due{color:var(--bad);font-weight:600}
+.empty{padding:48px 16px;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius)}
+.empty p{margin:0 0 14px}
+@media (max-width:760px){.table .hide-sm{display:none}}
+
+/* kanban */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:var(--radius);padding:10px;min-height:160px}
+.col h3{font-size:14px;margin-bottom:8px}
+.cardlet{all:unset;display:block;width:100%;box-sizing:border-box;cursor:pointer;padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);margin-bottom:8px}
+.cardlet:hover{border-color:var(--ink)}
+.cardlet:focus-visible{outline:3px solid var(--focus)}
+
+/* drawer */
+dialog{border:0;padding:0;width:min(720px,100vw - 24px);max-height:calc(100dvh - 24px);border-radius:var(--radius);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgb(31 33 35 / .55)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+.dlg-body{padding:16px 20px;display:grid;gap:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:4px;font-size:13px;color:var(--ink-2);font-weight:500}
+input,select,textarea{min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--ink);font-size:15px}
+textarea{min-height:90px;resize:vertical;line-height:1.7}
+input:invalid{border-color:var(--bad)}
+.err{color:var(--bad);font-size:13px;margin:0}
+.dlg-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--line)}
+.draft{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:12px;font-size:14px}
+.toast{position:fixed;inset-inline:0;bottom:20px;margin-inline:auto;width:max-content;max-width:90vw;background:var(--dark);color:var(--panel);padding:10px 16px;border-radius:var(--radius);opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .2s var(--ease);pointer-events:none}
+.toast.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>لوحة المعاينات</h1>
+      <p>الشركات، المعاينات، وحالة التواصل. لا شيء يُرسل من هنا.</p>
+    </div>
+    <div class="tools">
+      <button class="btn btn-dark" id="b-import">استيراد JSON أو CSV</button>
+      <button class="btn btn-dark" id="b-export-json">تصدير JSON</button>
+      <button class="btn btn-dark" id="b-export-csv">تصدير CSV</button>
+      <input type="file" id="f-import" accept=".json,.csv,application/json,text/csv" hidden>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="note">البيانات محفوظة في هذا المتصفح فقط، وما تنرفع لأي مكان. صدّرها بين فترة وفترة عشان ما تضيع لو مسحت بيانات المتصفح.</p>
+
+  <div class="pipe" id="pipe" role="group" aria-label="تصفية حسب الحالة"></div>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="ابحث بالاسم أو المدينة أو القطاع" aria-label="بحث">
+    <label style="display:flex;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="due-only" style="min-height:auto"> متابعات اليوم وما قبله</label>
+    <div class="seg" role="group" aria-label="طريقة العرض">
+      <button id="v-table" aria-pressed="true">جدول</button>
+      <button id="v-board" aria-pressed="false">لوحة</button>
+    </div>
+    <button class="btn btn-primary" id="b-new">إضافة شركة</button>
+  </div>
+
+  <div id="view"></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form method="dialog" id="form" novalidate>
+    <div class="dlg-head">
+      <h2 id="dlg-title" style="font-size:18px">شركة</h2>
+      <button class="btn" value="cancel" formnovalidate>إغلاق</button>
+    </div>
+    <div class="dlg-body">
+      <div class="grid2">
+        <label>اسم الشركة<input name="name" required></label>
+        <label>الحالة<select name="status" id="status-select"></select></label>
+        <label>القطاع<input name="sector"></label>
+        <label>المدينة<input name="city"></label>
+        <label>موقعهم الحالي<input name="website" type="url" placeholder="https://" dir="ltr"></label>
+        <label>رابط المعاينة<input name="previewUrl" type="url" placeholder="https://" dir="ltr"></label>
+        <label>البريد العام<input name="email" type="email" dir="ltr"></label>
+        <label>الهاتف<input name="phone" dir="ltr"></label>
+        <label>موعد المتابعة<input name="followUp" type="date"></label>
+        <label>المصادر<input name="sources" placeholder="روابط المعلومات العامة"></label>
+      </div>
+      <label>ملاحظات على موقعهم الحالي (سطر لكل ملاحظة)<textarea name="observations"></textarea></label>
+      <label>ملاحظاتك الخاصة<textarea name="notes"></textarea></label>
+      <p class="err" id="form-err" hidden></p>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <h3 style="font-size:15px">مسودة رسالة</h3>
+          <button type="button" class="btn" id="b-copy">انسخ المسودة</button>
+        </div>
+        <div class="draft" id="draft" aria-live="polite"></div>
+        <p class="sub" style="margin-top:6px">المسودة للنسخ فقط. الإرسال قرارك، من بريدك.</p>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-danger" id="b-delete">حذف الشركة</button>
+      <button class="btn btn-primary" id="b-save" value="save">حفظ التغييرات</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const KEY = "site-previews-admin-v1";
+  const STATUSES = [
+    ["new","جديد","--s-new"],["preview","معاينة جاهزة","--s-preview"],["draft","مسودة جاهزة","--s-draft"],
+    ["sent","أُرسلت","--s-sent"],["replied","ردّوا","--s-replied"],["interested","مهتمين","--s-interested"],["declined","اعتذروا","--s-declined"]
+  ];
+  const LABEL = Object.fromEntries(STATUSES.map(s => [s[0], s[1]]));
+  const COLOR = Object.fromEntries(STATUSES.map(s => [s[0], s[2]]));
+  const FIELDS = ["id","name","sector","city","website","previewUrl","email","phone","status","followUp","sources","observations","notes","updated"];
+  let items = load();
+  let filter = null, view = "table", editing = null;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const today = () => new Date().toISOString().slice(0,10);
+
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
+  function save(){ localStorage.setItem(KEY, JSON.stringify(items)); }
+  function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); }
+  function uid(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
+  function isDue(it){ return it.followUp && it.followUp <= today() && !["declined","interested"].includes(it.status); }
+
+  function visible(){
+    const q = $("#q").value.trim();
+    return items.filter(it => (!filter || it.status === filter)
+      && (!$("#due-only").checked || isDue(it))
+      && (!q || [it.name,it.city,it.sector].join(" ").includes(q)))
+      .sort((a,b) => (b.updated||"").localeCompare(a.updated||""));
+  }
+
+  function renderPipe(){
+    $("#pipe").innerHTML = STATUSES.map(([k,l,c]) => {
+      const n = items.filter(i => i.status === k).length;
+      return `<button style="--c:var(${c})" aria-pressed="${filter===k}" data-k="${k}"><b>${n}</b><span>${l}</span></button>`;
+    }).join("");
+  }
+
+  function pill(s){ return `<span class="pill" style="--c:var(${COLOR[s]||"--s-new"})">${esc(LABEL[s]||s)}</span>`; }
+
+  function render(){
+    renderPipe();
+    const list = visible();
+    const v = $("#view");
+    if (!items.length){
+      v.innerHTML = `<div class="empty"><p>ما فيه شركات للحين. أضف أول شركة، أو استورد ملف البيانات اللي جهزته لك.</p><button class="btn btn-primary" data-act="new">إضافة شركة</button></div>`;
+      return;
+    }
+    if (!list.length){ v.innerHTML = `<div class="empty"><p>ما فيه نتائج بهالتصفية.</p><button class="btn" data-act="clear">امسح التصفية</button></div>`; return; }
+    if (view === "table"){
+      v.innerHTML = `<table class="table"><thead><tr><th>الشركة</th><th>الحالة</th><th class="hide-sm">المعاينة</th><th>المتابعة</th><th class="hide-sm">آخر تحديث</th></tr></thead><tbody>${
+        list.map(it => `<tr data-id="${esc(it.id)}" tabindex="0"><td><div class="name">${esc(it.name)}</div><div class="sub">${esc([it.sector,it.city].filter(Boolean).join("، "))}</div></td><td>${pill(it.status)}</td><td class="hide-sm">${it.previewUrl?`<a href="${esc(it.previewUrl)}" target="_blank" rel="noopener" dir="ltr">افتح</a>`:'<span class="sub">ما فيه</span>'}</td><td class="${isDue(it)?"due":""}">${esc(it.followUp||"")}</td><td class="hide-sm sub">${esc((it.updated||"").slice(0,10))}</td></tr>`).join("")
+      }</tbody></table>`;
+    } else {
+      v.innerHTML = `<div class="board">${STATUSES.map(([k,l,c]) => `<div class="col" style="--c:var(${c})"><h3>${l}</h3>${
+        list.filter(i=>i.status===k).map(it=>`<button class="cardlet" data-id="${esc(it.id)}"><div class="name">${esc(it.name)}</div><div class="sub">${esc(it.city||"")}${isDue(it)?' <span class="due">متابعة</span>':''}</div></button>`).join("")
+      }</div>`).join("")}</div>`;
+    }
+  }
+
+  function draftFor(d){
+    const obs = (d.observations||"").split("\n").map(s=>s.trim()).filter(Boolean);
+    return [
+      "السلام عليكم ورحمة الله،",
+      "",
+      `أنا ضاري، مبرمج مواقع من رفحاء. مرّيت على موقع ${d.name||"شركتكم"}${d.website?` (${d.website})`:""}، وجهزت معاينة تصميم مقترحة له:`,
+      d.previewUrl || "(رابط المعاينة)",
+      "",
+      ...(obs.length ? ["من الأشياء اللي لاحظتها في الموقع الحالي:", ...obs.map(o=>"- "+o), ""] : []),
+      "المعاينة غير رسمية، ومبنية على المعلومات المنشورة في موقعكم فقط. لو حبيتوا نكمل عليها أتشرف بالتواصل، ولو ما تناسبكم ما راح أراسلكم مرة ثانية.",
+      "",
+      "ضاري"
+    ].join("\n");
+  }
+
+  function formData(){ return Object.fromEntries(new FormData($("#form")).entries()); }
+  function updateDraft(){ $("#draft").textContent = draftFor(formData()); }
+
+  function open(it){
+    editing = it ? it.id : null;
+    const f = $("#form");
+    $("#status-select").innerHTML = STATUSES.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
+    for (const k of FIELDS){ if (f.elements[k]) f.elements[k].value = it ? (it[k]||"") : (k==="status"?"new":""); }
+    $("#dlg-title").textContent = it ? it.name : "شركة جديدة";
+    $("#b-delete").hidden = !it;
+    $("#form-err").hidden = true;
+    updateDraft();
+    $("#dlg").showModal();
+  }
+
+  $("#form").addEventListener("input", updateDraft);
+  $("#form").addEventListener("submit", e => {
+    if (e.submitter && e.submitter.value !== "save") return;
+    const f = $("#form");
+    if (!f.checkValidity()){
+      e.preventDefault();
+      const bad = [...f.elements].find(el => el.willValidate && !el.checkValidity());
+      $("#form-err").textContent = bad?.name === "name" ? "اكتب اسم الشركة قبل الحفظ." : "فيه حقل مكتوب بصيغة غير صحيحة، مثل رابط بدون https:// أو بريد ناقص. صحّحه ثم احفظ.";
+      $("#form-err").hidden = false; bad?.focus(); return;
+    }
+    const d = formData(); d.updated = new Date().toISOString();
+    if (editing){ const i = items.findIndex(x=>x.id===editing); items[i] = {...items[i], ...d}; }
+    else { d.id = uid(); items.push(d); }
+    save(); render(); toast("انحفظت التغييرات");
+  });
+  $("#b-delete").addEventListener("click", () => {
+    const it = items.find(x=>x.id===editing); if (!it) return;
+    if (!confirm(`حذف ${it.name}؟ ما تقدر ترجعها إلا من ملف مصدّر.`)) return;
+    items = items.filter(x=>x.id!==editing); save(); $("#dlg").close(); render(); toast("انحذفت الشركة");
+  });
+  $("#b-copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("#draft").textContent); toast("انسخت المسودة"); }
+    catch { toast("ما قدرت أنسخ تلقائيًا، حدّد النص وانسخه يدويًا"); }
+  });
+
+  document.addEventListener("click", e => {
+    const p = e.target.closest("#pipe button"); if (p){ filter = filter===p.dataset.k ? null : p.dataset.k; render(); return; }
+    const row = e.target.closest("[data-id]"); if (row && !e.target.closest("a")){ open(items.find(x=>x.id===row.dataset.id)); return; }
+    const act = e.target.closest("[data-act]")?.dataset.act;
+    if (act==="new") open(null);
+    if (act==="clear"){ filter=null; $("#q").value=""; $("#due-only").checked=false; render(); }
+  });
+  document.addEventListener("keydown", e => { if (e.key==="Enter"){ const r=e.target.closest?.("tr[data-id]"); if (r) open(items.find(x=>x.id===r.dataset.id)); } });
+  $("#b-new").onclick = () => open(null);
+  $("#q").oninput = render; $("#due-only").onchange = render;
+  $("#v-table").onclick = () => { view="table"; $("#v-table").setAttribute("aria-pressed","true"); $("#v-board").setAttribute("aria-pressed","false"); render(); };
+  $("#v-board").onclick = () => { view="board"; $("#v-board").setAttribute("aria-pressed","true"); $("#v-table").setAttribute("aria-pressed","false"); render(); };
+
+  // import / export
+  function download(name, text, type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+  const csvCell = v => /[",\n]/.test(v=String(v??"")) ? `"${v.replace(/"/g,'""')}"` : v;
+  function toCSV(){ return "\ufeff" + [FIELDS.join(","), ...items.map(it=>FIELDS.map(k=>csvCell(it[k])).join(","))].join("\n"); }
+  function parseCSV(t){
+    t = t.replace(/^\ufeff/,""); const rows=[]; let row=[], cell="", q=false;
+    for (let i=0;i<t.length;i++){ const c=t[i];
+      if (q){ if (c==='"'){ if (t[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=c; }
+      else if (c==='"') q=true; else if (c===","){row.push(cell);cell="";} else if (c==="\n"||c==="\r"){ if(c==="\r"&&t[i+1]==="\n")i++; row.push(cell);rows.push(row);row=[];cell=""; } else cell+=c; }
+    if (cell||row.length){row.push(cell);rows.push(row);}
+    const [h,...rest]=rows; return rest.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(h.map((k,i)=>[k.trim(),r[i]??""])));
+  }
+  $("#b-export-json").onclick = () => download(`previews-${today()}.json`, JSON.stringify(items,null,2), "application/json");
+  $("#b-export-csv").onclick = () => download(`previews-${today()}.csv`, toCSV(), "text/csv");
+  $("#b-import").onclick = () => $("#f-import").click();
+  $("#f-import").onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try {
+      const text = await file.text();
+      const data = file.name.endsWith(".csv") ? parseCSV(text) : JSON.parse(text);
+      const arr = (Array.isArray(data) ? data : data.companies || []).filter(x=>x && x.name);
+      let added=0, updated=0;
+      for (const raw of arr){
+        const it = Object.fromEntries(FIELDS.map(k=>[k, String(raw[k]??"")]));
+        if (!LABEL[it.status]) it.status="new";
+        it.id ||= uid(); it.updated ||= new Date().toISOString();
+        const i = items.findIndex(x=>x.id===it.id);
+        if (i>=0){ items[i]=it; updated++; } else { items.push(it); added++; }
+      }
+      save(); render(); toast(`انضافت ${added} وتحدّثت ${updated}`);
+    } catch { toast("الملف ما انقرأ. تأكد إنه JSON أو CSV مصدّر من هذي اللوحة."); }
+    e.target.value="";
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

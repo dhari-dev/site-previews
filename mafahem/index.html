@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="معاينة موقع مفاهيم الريادة المتطورة للمقاولات">
+<title>مفاهيم الريادة المتطورة للمقاولات · معاينة غير رسمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Floor: Hallmark v2 floor rules applied by hand (scripts not run). Signature: a road whose lane markings paint themselves. */
+/* Critique: one moment of motion (the hero paint), everything else still; every figure is quoted from the company's own site with its source. */
+:root{
+  --concrete:#dcddd8;
+  --concrete-2:#cfd1cb;
+  --asphalt:#1f2123;
+  --asphalt-2:#2b2e30;
+  --marking:#f6f4ee;
+  --amber:#e8a317;
+  --copper:#94543a;
+  --copper-ink:#7a432d;
+  --ink:#1f2123;
+  --ink-2:#4f5458;
+  --ink-on-dark:#c9ccc6;
+  --line:#b9bbb5;
+  --notice:#2b2e30;
+  --focus:#e8a317;
+  --mask:#ffffff;
+  --display:"Reem Kufi", "IBM Plex Sans Arabic", sans-serif;
+  --body:"IBM Plex Sans Arabic", system-ui, sans-serif;
+  --measure:66ch;
+  --wrap:1180px;
+  --gutter:clamp(20px, 5vw, 56px);
+  --radius:6px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+::selection{background:var(--amber);color:var(--asphalt)}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px;transition:none}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25;margin:0;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+p{margin:0;max-width:var(--measure)}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* notice */
+.notice{background:var(--notice);color:var(--ink-on-dark);font-size:14px;line-height:1.6;padding-block:10px}
+.notice p{max-width:none}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:22px}
+.wordmark{font-family:var(--display);font-weight:700;font-size:22px;text-decoration:none;line-height:1.2}
+.wordmark small{display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--ink-2)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--ink-2)}
+.nav ul a:hover{color:var(--ink);text-decoration:underline}
+@media (max-width:760px){.nav ul{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--radius);font:600 16px/1 var(--body);text-decoration:none;border:2px solid transparent;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--copper);color:var(--marking)}
+.btn-primary:hover{background:var(--copper-ink)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-quiet{border-color:var(--ink);color:var(--ink)}
+.btn-quiet:hover{background:var(--ink);color:var(--concrete)}
+.btn-dark{border-color:var(--ink-on-dark);color:var(--marking)}
+.btn-dark:hover{background:var(--marking);color:var(--asphalt)}
+
+/* hero */
+.hero{padding-top:clamp(24px,5vh,64px)}
+.hero h1{font-size:clamp(40px,6.2vw,84px);max-width:14ch;letter-spacing:-.01em}
+.hero p.lede{margin-top:20px;font-size:clamp(18px,1.6vw,21px);color:var(--ink-2);max-width:46ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.road{display:block;width:100%;height:clamp(150px,22vh,230px);margin-top:clamp(36px,6vh,64px)}
+.road .asphalt{fill:var(--asphalt)}
+.road .grain{fill:var(--asphalt-2);opacity:.55}
+.road .edge{stroke:var(--marking);stroke-width:5;fill:none}
+.road .center{stroke:var(--amber);stroke-width:7;fill:none;stroke-dasharray:64 46}
+.road .kerb{fill:var(--concrete-2)}
+.road .kerb-mark{fill:var(--marking)}
+.road .paint-mask{stroke:var(--mask);stroke-width:40;fill:none;stroke-dasharray:1;stroke-dashoffset:0}
+.road .paint-edge{stroke:var(--mask);stroke-width:40;fill:none;stroke-dasharray:1;stroke-dashoffset:0}
+@keyframes paint{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.road .paint-mask{animation:paint 2.4s var(--ease) .35s backwards}
+.road .paint-edge{animation:paint 1.6s var(--ease) 0s backwards}
+
+/* sections */
+section{padding-block:clamp(72px,11vw,140px)}
+.head{display:grid;gap:14px;margin-bottom:clamp(36px,5vw,60px)}
+.head h2{font-size:clamp(30px,3.6vw,48px)}
+.head p{color:var(--ink-2)}
+
+/* services as lanes */
+.lanes{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.lane{display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1.4fr);gap:clamp(16px,3vw,40px);align-items:start;padding-block:28px;border-bottom:2px dashed var(--line)}
+.lane:last-child{border-bottom:2px solid var(--ink)}
+.lane svg{width:44px;height:44px;color:var(--copper)}
+.lane h3{font-size:clamp(21px,2vw,26px)}
+.lane p{color:var(--ink-2)}
+@media (max-width:760px){.lane{grid-template-columns:44px minmax(0,1fr)}.lane p{grid-column:2}}
+
+/* method: a road with kilometre posts */
+.method{background:var(--asphalt);color:var(--marking)}
+.method .head p{color:var(--ink-on-dark)}
+.route{position:relative;list-style:none;margin:0;padding:0 0 0 0;display:grid;gap:clamp(40px,6vw,72px);padding-inline-start:88px}
+.route::before{content:"";position:absolute;inset-block:8px;inset-inline-start:30px;width:4px;background:repeating-linear-gradient(to bottom,var(--amber) 0 26px,transparent 26px 44px)}
+.route::after{content:"";position:absolute;inset-block:8px;inset-inline-start:30px;width:4px;background:var(--amber);transform-origin:top;transform:scaleY(1)}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .route::after{animation:fill linear both;animation-timeline:view();animation-range:entry 20% cover 70%}
+    @keyframes fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  }
+}
+.stop{position:relative}
+.post{position:absolute;inset-inline-start:-88px;top:0;width:64px;height:64px;display:grid;place-items:center;background:var(--marking);color:var(--asphalt);border-radius:var(--radius);font:700 15px/1.1 var(--display);text-align:center}
+.post span{display:block;font:500 12px/1 var(--body)}
+.stop h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:8px}
+.stop p{color:var(--ink-on-dark)}
+
+/* record */
+.record-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media (max-width:860px){.record-grid{grid-template-columns:minmax(0,1fr)}}
+.values{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.values li{display:grid;gap:4px;padding-inline-start:20px;border-inline-start:6px solid var(--amber)}
+.values strong{font-family:var(--display);font-size:21px;font-weight:700}
+.values span{color:var(--ink-2)}
+.facts{background:var(--marking);border:2px solid var(--ink);border-radius:var(--radius);padding:clamp(24px,3vw,36px)}
+.facts h3{font-size:22px;margin-bottom:12px}
+.facts p+p{margin-top:12px}
+.facts .src{font-size:14px;color:var(--ink-2)}
+.big{font-family:var(--display);font-size:clamp(26px,2.6vw,34px);line-height:1.4;font-weight:700}
+
+/* contact */
+.contact{background:var(--concrete-2)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+@media (max-width:860px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+.contact h2{font-size:clamp(32px,4vw,54px)}
+.contact .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:18px;font-size:16px}
+.lines li{display:grid;gap:2px}
+.lines .k{color:var(--ink-2);font-size:14px}
+.lines a{font-weight:600}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* footer */
+footer{background:var(--asphalt);color:var(--ink-on-dark);padding-block:48px;font-size:14px}
+footer .wordmark{color:var(--marking)}
+footer .wordmark small{color:var(--ink-on-dark)}
+footer p{margin-top:18px;max-width:70ch}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="notice" role="note">
+  <div class="wrap"><p>معاينة تصميم غير رسمية أُعدّت لشركة مفاهيم الريادة المتطورة، وليست موقعها الرسمي. المحتوى مأخوذ من موقع الشركة العام.</p></div>
+</div>
+
+<header class="wrap nav">
+  <a class="wordmark" href="#top">مفاهيم الريادة<small>المتطورة للمقاولات</small></a>
+  <nav aria-label="الأقسام">
+    <ul>
+      <li><a href="#services">الخدمات</a></li>
+      <li><a href="#method">طريقة العمل</a></li>
+      <li><a href="#record">السجل والقيم</a></li>
+      <li><a href="#contact">التواصل</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-quiet" href="tel:+966557676092">اتصل بنا</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title" style="padding-bottom:0">
+    <div class="wrap">
+      <h1 id="hero-title">طرق تُنفَّذ بالمواصفات، وتُسلَّم موثّقة</h1>
+      <p class="lede">مقاولات الطرق والإنارة والسلامة المرورية، للجهات الحكومية والمطوّرين والاستشاريين.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:info@mafahem.co?subject=%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          اطلب عرض سعر
+        </a>
+        <a class="btn btn-quiet" href="#services">تصفّح الخدمات</a>
+      </div>
+    </div>
+    <svg class="road" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="رسم لطريق إسفلتي تُرسم خطوطه">
+      <defs>
+        <filter id="grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+          <feColorMatrix type="saturate" values="0"/>
+          <feComponentTransfer><feFuncA type="table" tableValues="0 .5"/></feComponentTransfer>
+        </filter>
+        <mask id="m-center" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="220">
+          <path class="paint-mask" d="M1440 112 H0" pathLength="1"/>
+        </mask>
+        <mask id="m-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="220">
+          <path class="paint-edge" d="M1440 110 H0" pathLength="1" style="stroke-width:220"/>
+        </mask>
+      </defs>
+      <rect class="kerb" x="0" y="0" width="1440" height="22"/>
+      <g class="kerb-row">
+        <rect class="kerb-mark" x="0" y="0" width="36" height="22"/><rect class="kerb-mark" x="144" y="0" width="36" height="22"/><rect class="kerb-mark" x="288" y="0" width="36" height="22"/><rect class="kerb-mark" x="432" y="0" width="36" height="22"/><rect class="kerb-mark" x="576" y="0" width="36" height="22"/><rect class="kerb-mark" x="720" y="0" width="36" height="22"/><rect class="kerb-mark" x="864" y="0" width="36" height="22"/><rect class="kerb-mark" x="1008" y="0" width="36" height="22"/><rect class="kerb-mark" x="1152" y="0" width="36" height="22"/><rect class="kerb-mark" x="1296" y="0" width="36" height="22"/>
+      </g>
+      <rect class="asphalt" x="0" y="22" width="1440" height="198"/>
+      <rect class="grain" x="0" y="22" width="1440" height="198" filter="url(#grain)"/>
+      <g mask="url(#m-edge)">
+        <path class="edge" d="M0 44 H1440"/>
+        <path class="edge" d="M0 200 H1440"/>
+      </g>
+      <path class="center" d="M1440 122 H0" mask="url(#m-center)"/>
+    </svg>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="services-title">خمس خدمات، من الأساس إلى آخر خط على الطريق</h2>
+        <p>كل خدمة موصوفة بكلمات الشركة نفسها على موقعها.</p>
+      </div>
+      <ul class="lanes">
+        <li class="lane">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 36h36M8 30h32M10 24h28"/><path d="M24 12v6"/><path d="m18 14 6-4 6 4"/></svg>
+          <h3>هندسة الطرق الإسفلتية</h3>
+          <p>إنشاء الطرق وصيانتها وفق منهج إدارة أداء الرصف.</p>
+        </li>
+        <li class="lane">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="16"/><path d="M24 2v6M24 40v6M2 24h6M40 24h6"/></svg>
+          <h3>الأرصفة والدوارات</h3>
+          <p>أرصفة ودوارات تراعي السلامة وسهولة الوصول وانسيابية الحركة، ومعالجة الهبوطات على أسس هندسية سليمة.</p>
+        </li>
+        <li class="lane">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="4" width="16" height="28" rx="3"/><circle cx="24" cy="11" r="3"/><circle cx="24" cy="18" r="3"/><circle cx="24" cy="25" r="3"/><path d="M24 32v12M18 44h12"/></svg>
+          <h3>أنظمة النقل الذكية</h3>
+          <p>أنظمة تحذير ولوحات ذكية وقياس للحركة المرورية.</p>
+        </li>
+        <li class="lane">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 44V10a4 4 0 0 1 4-4h14"/><path d="M28 6h10l-3 6h-4z"/><path d="M33 16v4M29 18l-2 3M37 18l2 3"/><path d="M8 44h12"/></svg>
+          <h3>إنارة الطرق ووحدات التغذية</h3>
+          <p>مستويات إنارة مدروسة بتقنية LED، ووحدات تغذية محمية وسهلة الصيانة.</p>
+        </li>
+        <li class="lane">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10h36M6 38h36"/><path d="M12 16h4v16h-4zM22 16h4v16h-4zM32 16h4v16h-4z"/></svg>
+          <h3>العلامات الأرضية والدهانات التخصصية</h3>
+          <p>دهانات حرارية عالية الانعكاس، مع فحص بعد التنفيذ.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="method" class="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="method-title">من التشخيص إلى ملف التشغيل</h2>
+        <p>أربع محطات يمر بها كل مشروع، كما تصفها الشركة.</p>
+      </div>
+      <ol class="route">
+        <li class="stop">
+          <div class="post" aria-hidden="true"><span>كم</span>1</div>
+          <h3>التشخيص</h3>
+          <p>حلول مبنية على التحليل قبل أي تنفيذ.</p>
+        </li>
+        <li class="stop">
+          <div class="post" aria-hidden="true"><span>كم</span>2</div>
+          <h3>التنفيذ وفق المواصفات</h3>
+          <p>العمل يسير على المواصفات المعتمدة للمشروع.</p>
+        </li>
+        <li class="stop">
+          <div class="post" aria-hidden="true"><span>كم</span>3</div>
+          <h3>الاختبار والقياس</h3>
+          <p>جودة قابلة للقياس، وفحص للعلامات الأرضية بعد التركيب.</p>
+        </li>
+        <li class="stop">
+          <div class="post" aria-hidden="true"><span>كم</span>4</div>
+          <h3>التوثيق والتسليم</h3>
+          <p>تسليم شفاف وموثّق مع ملف تشغيل للمالك.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="record" aria-labelledby="record-title">
+    <div class="wrap record-grid">
+      <div>
+        <div class="head">
+          <h2 id="record-title">ما تلتزم به الشركة</h2>
+        </div>
+        <ul class="values">
+          <li><strong>الجودة القابلة للقياس</strong><span>نتائج يمكن للمالك أن يتحقق منها.</span></li>
+          <li><strong>السلامة أولًا</strong><span>في الموقع وعلى الطريق بعد التسليم.</span></li>
+          <li><strong>الشفافية والتوثيق</strong><span>كل مرحلة مكتوبة ومسلّمة.</span></li>
+          <li><strong>الاستدامة</strong><span>رفع كفاءة الأصول وخفض تكاليف الصيانة، ضمن رؤية 2030.</span></li>
+        </ul>
+      </div>
+      <aside class="facts" aria-labelledby="facts-title">
+        <h3 id="facts-title">السجل كما تعرضه الشركة</h3>
+        <p class="big">أكثر من 20 سنة خبرة، و75 مشروعًا منجزًا، و15 مشروعًا قيد التنفيذ.</p>
+        <p class="src">المصدر: الصفحة الرئيسية لموقع الشركة mafahem.co.</p>
+        <p>تقييم 5 من 5 على خرائط Google، من 4 مراجعات.</p>
+        <p class="src">المصدر: صفحة الشركة على خرائط Google، كما ظهرت في 29 ديسمبر 2026.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-title">عندك مشروع طريق أو إنارة؟</h2>
+        <p style="margin-top:16px;color:var(--ink-2)">أرسل تفاصيل المشروع، أو اتصل بالمكتب في رفحاء.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="tel:+966557676092">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+            اتصل على الجوال
+          </a>
+          <a class="btn btn-quiet" href="mailto:info@mafahem.co">راسلنا بالبريد</a>
+        </div>
+      </div>
+      <ul class="lines">
+        <li><span class="k">الجوال</span><a class="ltr" href="tel:+966557676092">+966 55 767 6092</a></li>
+        <li><span class="k">الهاتف الثابت</span><a class="ltr" href="tel:+966146767498">+966 14 676 7498</a></li>
+        <li><span class="k">البريد</span><a class="ltr" href="mailto:info@mafahem.co">info@mafahem.co</a></li>
+        <li><span class="k">العنوان</span><span>الحدود الشمالية، رفحاء، حي الورود، شارع الورود 59، بناية 12، الطابق الأول، مكتب 7</span></li>
+        <li><span class="k">العنوان الوطني المختصر</span><span class="ltr">SWAB3253</span></li>
+        <li><span class="k">الخريطة</span><a href="https://maps.app.goo.gl/tHyYBW9NBh7nJXBW8" rel="noopener" target="_blank">افتح الموقع على خرائط Google</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="wordmark" href="#top">مفاهيم الريادة<small>المتطورة للمقاولات</small></a>
+    <p>هذه معاينة تصميم غير رسمية، ولا تمثّل الشركة. النصوص والأرقام مأخوذة من موقع الشركة العام ومن صفحتها على خرائط Google، والرسوم من إعداد المعاينة. لا شعارات ولا صور منسوخة.</p>
+  </div>
+</footer>
+</body>
+</html>
